@@ -1,0 +1,7 @@
+{
+  "$schema": "./hub.schema.json",
+  "nome": "Nova página",
+  "descricao": "Uma frase dizendo o que esta página resolve e para quem.",
+  "status": "rascunho",
+  "tags": []
+}

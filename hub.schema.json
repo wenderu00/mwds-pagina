@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ficha da página no hub",
+  "type": "object",
+  "required": ["nome", "descricao", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "nome": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "descricao": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "status": { "enum": ["rascunho", "no-ar", "arquivada"], "description": "rascunho e arquivada não aparecem no hub por padrão" },
+    "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 5 }
+  }
+}

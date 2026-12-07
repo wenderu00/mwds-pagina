@@ -1,6 +1,6 @@
 # mwds-pagina
 
-Template de página estática do hub. Cada página é um repositório próprio, feita com o [@mw/ui](https://wenderu00.github.io/mwds/) na versão fixa **v0.22.1** e publicada no GitHub Pages em `https://wenderu00.github.io/<repo>/`.
+Template de página estática do hub. Cada página é um repositório próprio, feita com o [@mw/ui](https://mwds.marciowendell.com.br/) na versão fixa **v0.23.0** e publicada no GitHub Pages em `https://wenderu00.github.io/<repo>/`.
 
 ## Criar uma página nova
 

@@ -1,6 +1,8 @@
 name: Publicar no GitHub Pages
 
 # Todo push na main gera o export estático e publica em https://<usuario>.github.io/<repo>/.
+# No próprio template só confere (lint, tipos e build): a página "Nova página" não vai ao ar.
+# Nos repositórios criados a partir dele, publica normalmente.
 on:
   push:
     branches: [main]
@@ -25,6 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - id: pages
+        if: github.repository != 'wenderu00/mwds-pagina'
         uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm run lint
@@ -33,12 +36,14 @@ jobs:
         env:
           # Vazio quando o repo usa domínio próprio na raiz; /<repo> no endereço padrão do Pages.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.repository != 'wenderu00/mwds-pagina'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
   deploy:
     needs: build
+    if: github.repository != 'wenderu00/mwds-pagina'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
